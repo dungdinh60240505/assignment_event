@@ -1,0 +1,85 @@
+<table id="staff" style="width:100%; border-collapse:collapse; font-family:system-ui, Arial;">
+  <thead>
+    <tr style="background:#f3f4f6;">
+      <th style="padding:8px; border:1px solid #e5e7eb;">ID</th>
+      <th style="padding:8px; border:1px solid #e5e7eb;">Họ tên</th>
+      <th style="padding:8px; border:1px solid #e5e7eb;">Chức vụ</th>
+      <th style="padding:8px; border:1px solid #e5e7eb;">Phòng ban</th>
+      <th style="padding:8px; border:1px solid #e5e7eb;">Email</th>
+      <th style="padding:8px; border:1px solid #e5e7eb;">Điện thoại</th>
+      <th style="padding:8px; border:1px solid #e5e7eb;">Trạng thái</th>
+      <th style="padding:8px; border:1px solid #e5e7eb;">Ngày vào làm</th>
+      <th style="padding:8px; border:1px solid #e5e7eb;">Ghi chú</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding:8px; border:1px solid #e5e7eb; text-align:right;">1</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">Nguyễn Minh Anh</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">Trưởng phòng</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">Hành chính</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;"><a href="mailto:minh.anh@congty.vn">minh.anh@congty.vn</a></td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">0901 234 567</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">
+        <select onchange="this.closest('tr').style.opacity = this.value==='Nghỉ' ? 0.5 : 1">
+          <option selected>Đang làm</option>
+          <option>Nghỉ</option>
+          <option>Nghỉ phép</option>
+        </select>
+      </td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">05/03/2023</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">Phụ trách quy trình</td>
+    </tr>
+    <tr>
+      <td style="padding:8px; border:1px solid #e5e7eb; text-align:right;">2</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">Trần Khải</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">Nhân viên</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">Kỹ thuật</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;"><a href="mailto:khai.tran@congty.vn">khai.tran@congty.vn</a></td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">0902 345 678</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">
+        <select onchange="this.closest('tr').style.opacity = this.value==='Nghỉ' ? 0.5 : 1">
+          <option selected>Đang làm</option>
+          <option>Nghỉ</option>
+          <option>Nghỉ phép</option>
+        </select>
+      </td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">12/07/2024</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">Kiêm quản trị hệ thống</td>
+    </tr>
+    <tr style="opacity:0.5;">
+      <td style="padding:8px; border:1px solid #e5e7eb; text-align:right;">3</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">Lê Bảo</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">Nhân viên</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">Kinh doanh</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;"><a href="mailto:bao.le@congty.vn">bao.le@congty.vn</a></td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">0903 456 789</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">
+        <select onchange="this.closest('tr').style.opacity = this.value==='Nghỉ' ? 0.5 : 1">
+          <option>Nghỉ</option>
+          <option selected>Nghỉ phép</option>
+          <option>Đang làm</option>
+        </select>
+      </td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">01/11/2025</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">Nghỉ phép 3 ngày</td>
+    </tr>
+    <tr>
+      <td style="padding:8px; border:1px solid #e5e7eb; text-align:right;">4</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">Phạm Lan</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">Chuyên viên</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">Truyền thông</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;"><a href="mailto:lan.pham@congty.vn">lan.pham@congty.vn</a></td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">0904 567 890</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">
+        <select onchange="this.closest('tr').style.opacity = this.value==='Nghỉ' ? 0.5 : 1">
+          <option selected>Đang làm</option>
+          <option>Nghỉ</option>
+          <option>Nghỉ phép</option>
+        </select>
+      </td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">21/01/2022</td>
+      <td style="padding:8px; border:1px solid #e5e7eb;">Quản lý fanpage</td>
+    </tr>
+  </tbody>
+</table>

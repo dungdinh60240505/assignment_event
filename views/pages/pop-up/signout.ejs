@@ -1,0 +1,25 @@
+<div class="modal fade" id="signOutModal" tabindex="-1" aria-labelledby="signOutLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <h5 class="modal-title" id="signOutLabel"><i class="bi bi-shield-lock"></i> Xác nhận đăng xuất</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+      </div>
+      <div class="modal-body">
+        Bạn có muốn đăng xuất khỏi phiên làm việc hiện tại không?
+        <div class="form-check mt-3">
+          <input class="form-check-input" type="checkbox" value="" id="signoutAllDevices">
+          <label class="form-check-label" for="signoutAllDevices">
+            Đăng xuất trên tất cả thiết bị
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Huỷ</button>
+        <button type="button" id="btnConfirmSignOut" class="btn btn-danger">
+          <i class="bi bi-box-arrow-right"></i> Đăng xuất
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

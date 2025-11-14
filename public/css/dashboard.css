@@ -1,0 +1,88 @@
+/* Ensure the content is not hidden under navbar */
+body {
+  padding-top: 60px;  /* adjust based on your navbar height */
+}
+
+/* Card Customizations */
+.card {
+  border-radius: 12px;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.card-text {
+  font-size: 1rem;
+}
+
+.progress {
+  height: 10px;
+  border-radius: 5px;
+}
+
+/* Progress bar customization */
+.progress-bar {
+  transition: width 0.3s ease-in-out;
+}
+
+/* Add hover effect for the cards */
+.card:hover {
+  background-color: #e1e7ed;
+  transform: scale(1.05);
+  transition: transform 0.2s;
+}
+
+/* Icons within card title */
+.card-title i {
+  font-size: 1.4rem;
+  margin-right: 10px;
+}
+
+body {
+      background-color: #f4f7fc;
+    }
+    .card {
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+    .icon-box {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1.5rem;
+    }
+    .assignments li {
+      margin-bottom: 10px;
+    }
+    .assignments li span {
+      font-size: 0.9rem;
+      color: #6c757d;
+    }
+
+    .avatar {
+  width: 100px;         /* Kích thước của ảnh */
+  height: 100px;        /* Kích thước của ảnh */
+  border-radius: 50%;   /* Tạo hình tròn */
+  object-fit: cover;    /* Đảm bảo ảnh không bị méo hoặc mất nội dung */
+}
+img.avatar {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+}
+
+.fw-bold {
+  font-weight: bold;
+}

@@ -1,0 +1,366 @@
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Settings</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    .logo-preview{width:72px;height:72px;object-fit:contain;border:1px solid #e5e7eb;background:#fff;border-radius:.5rem}
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
+    .color-swatch{width:28px;height:28px;border:1px solid #ddd;border-radius:.4rem}
+    .sticky-actions{position:sticky;bottom:0;background:var(--bs-body-bg);padding:12px;border-top:1px solid rgba(0,0,0,.08);z-index:10}
+  </style>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-semibold" href="#"><i class="bi bi-gear"></i> Cài đặt</a>
+    <div class="d-flex align-items-center gap-2">
+      <button id="btnTheme" class="btn btn-sm btn-outline-secondary" type="button"><i class="bi bi-moon"></i></button>
+      <button class="btn btn-sm btn-primary" form="formSettings" type="submit"><i class="bi bi-save"></i> Lưu</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4">
+
+  <!-- Tabs -->
+  <ul class="nav nav-tabs" id="settingsTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-general" type="button" role="tab">
+        <i class="bi bi-sliders"></i> Chung
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-appearance" type="button" role="tab">
+        <i class="bi bi-palette"></i> Giao diện
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-notify" type="button" role="tab">
+        <i class="bi bi-bell"></i> Thông báo
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-integrations" type="button" role="tab">
+        <i class="bi bi-plug"></i> Tích hợp
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-security" type="button" role="tab">
+        <i class="bi bi-shield-lock"></i> Bảo mật
+      </button>
+    </li>
+  </ul>
+
+  <form id="formSettings" class="tab-content bg-white p-3 p-md-4 border-bottom border-start border-end rounded-bottom">
+    <!-- Chung -->
+    <div class="tab-pane fade show active" id="tab-general" role="tabpanel">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Tên hệ thống</label>
+          <input name="app_name" class="form-control" placeholder="Ví dụ: Phố Hiến Admin">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Domain</label>
+          <input name="app_domain" class="form-control" placeholder="admin.phohien.gov.vn">
+        </div>
+        <div class="col-md-8">
+          <label class="form-label">Mô tả</label>
+          <input name="app_desc" class="form-control" placeholder="Cổng quản trị nội bộ">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Ngôn ngữ mặc định</label>
+          <select name="locale" class="form-select">
+            <option value="vi" selected>Tiếng Việt</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div class="col-md-8 d-flex align-items-center gap-3">
+          <div>
+            <label class="form-label d-block">Logo</label>
+            <input type="file" accept="image/*" id="logoInput" class="form-control">
+          </div>
+          <img id="logoPreview" class="logo-preview" alt="Logo preview">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Múi giờ</label>
+          <select name="timezone" class="form-select">
+            <option value="Asia/Bangkok" selected>Asia Bangkok GMT+7</option>
+            <option value="Asia/Ho_Chi_Minh">Asia Ho Chi Minh GMT+7</option>
+            <option value="UTC">UTC</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Giao diện -->
+    <div class="tab-pane fade" id="tab-appearance" role="tabpanel">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Màu thương hiệu</label>
+          <input type="color" name="brand_color" class="form-control form-control-color" value="#0d6efd" title="Chọn màu">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Font</label>
+          <select name="font" class="form-select">
+            <option value="system-ui" selected>System UI</option>
+            <option value="Inter">Inter</option>
+            <option value="Roboto">Roboto</option>
+            <option value="Noto Sans">Noto Sans</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label d-block">Chế độ giao diện</label>
+          <div class="btn-group" role="group" aria-label="Theme">
+            <input type="radio" class="btn-check" name="theme" id="themeLight" value="light" checked>
+            <label class="btn btn-outline-secondary" for="themeLight"><i class="bi bi-brightness-high"></i> Sáng</label>
+            <input type="radio" class="btn-check" name="theme" id="themeDark" value="dark">
+            <label class="btn btn-outline-secondary" for="themeDark"><i class="bi bi-moon-stars"></i> Tối</label>
+            <input type="radio" class="btn-check" name="theme" id="themeAuto" value="auto">
+            <label class="btn btn-outline-secondary" for="themeAuto"><i class="bi bi-circle-half"></i> Tự động</label>
+          </div>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Favicon URL</label>
+          <input name="favicon" class="form-control" placeholder="/favicon.ico">
+        </div>
+      </div>
+    </div>
+
+    <!-- Thông báo -->
+    <div class="tab-pane fade" id="tab-notify" role="tabpanel">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="swEmail" name="notify_email" checked>
+            <label class="form-check-label" for="swEmail">Gửi qua email</label>
+          </div>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="swSms" name="notify_sms">
+            <label class="form-check-label" for="swSms">Gửi qua SMS</label>
+          </div>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="swInapp" name="notify_inapp" checked>
+            <label class="form-check-label" for="swInapp">Thông báo trong ứng dụng</label>
+          </div>
+        </div>
+        <div class="col-md-8">
+          <label class="form-label">Email nhận cảnh báo</label>
+          <input name="alert_email" class="form-control" placeholder="admin@domain.vn" value="">
+          <div class="form-text">Ví dụ cảnh báo đăng nhập lạ, lỗi hệ thống</div>
+          <div class="mt-3 d-flex gap-2">
+            <button type="button" id="btnTestEmail" class="btn btn-outline-primary btn-sm"><i class="bi bi-send"></i> Gửi thử email</button>
+            <button type="button" id="btnTestNotif" class="btn btn-outline-secondary btn-sm"><i class="bi bi-bell"></i> Hiện thử thông báo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tích hợp -->
+    <div class="tab-pane fade" id="tab-integrations" role="tabpanel">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Webhook URL</label>
+          <input name="webhook" class="form-control" placeholder="https://example.com/webhook">
+          <div class="form-text">Nhận sự kiện từ hệ thống</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">API Base URL</label>
+          <input name="api_base" class="form-control" placeholder="https://api.domain.vn/v1">
+        </div>
+        <div class="col-12">
+          <label class="form-label">API keys</label>
+          <div class="input-group">
+            <input id="newKey" class="form-control" placeholder="Nhập API key hoặc token">
+            <button type="button" id="addKey" class="btn btn-outline-secondary"><i class="bi bi-plus-lg"></i> Thêm</button>
+          </div>
+          <ul id="keyList" class="list-group mt-2 small"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bảo mật -->
+    <div class="tab-pane fade" id="tab-security" role="tabpanel">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Mật khẩu hiện tại</label>
+          <input type="password" name="pwd_current" class="form-control" autocomplete="current-password">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Mật khẩu mới</label>
+          <input type="password" name="pwd_new" class="form-control" autocomplete="new-password">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Nhập lại mật khẩu mới</label>
+          <input type="password" name="pwd_confirm" class="form-control" autocomplete="new-password">
+        </div>
+        <div class="col-12">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="mfa" name="mfa">
+            <label class="form-check-label" for="mfa">Bật xác thực hai lớp</label>
+          </div>
+          <div class="form-text">Khuyên dùng cho tài khoản quản trị</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sticky-actions d-flex justify-content-between align-items-center mt-3">
+      <div class="small text-muted">Nhấn <span class="kbd">Ctrl</span> + <span class="kbd">S</span> để lưu nhanh</div>
+      <div class="d-flex gap-2">
+        <button type="reset" class="btn btn-outline-secondary"><i class="bi bi-arrow-counterclockwise"></i> Khôi phục</button>
+        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Lưu thay đổi</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- Toast -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index:1080">
+  <div id="toastSaved" class="toast align-items-center border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body"><i class="bi bi-check-circle text-success"></i> Đã lưu cài đặt</div>
+      <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Theme toggle quick
+document.getElementById('btnTheme').addEventListener('click', () => {
+  const html = document.documentElement;
+  const current = html.getAttribute('data-bs-theme') || 'light';
+  const next = current === 'light' ? 'dark' : 'light';
+  html.setAttribute('data-bs-theme', next);
+});
+
+// Logo preview
+document.getElementById('logoInput').addEventListener('change', e=>{
+  const file = e.target.files?.[0];
+  if(!file) return;
+  const url = URL.createObjectURL(file);
+  document.getElementById('logoPreview').src = url;
+});
+
+// API key list
+const keyList = document.getElementById('keyList');
+document.getElementById('addKey').addEventListener('click', ()=>{
+  const v = document.getElementById('newKey').value.trim();
+  if(!v) return;
+  const li = document.createElement('li');
+  li.className = 'list-group-item d-flex justify-content-between align-items-center';
+  li.innerHTML = `<span class="text-truncate" style="max-width:70%">${v}</span>
+    <div class="btn-group btn-group-sm">
+      <button class="btn btn-outline-secondary" title="Copy"><i class="bi bi-clipboard"></i></button>
+      <button class="btn btn-outline-danger" title="Xóa"><i class="bi bi-trash"></i></button>
+    </div>`;
+  li.querySelector('.btn-outline-secondary').addEventListener('click', async ()=>{
+    await navigator.clipboard.writeText(v);
+  });
+  li.querySelector('.btn-outline-danger').addEventListener('click', ()=> li.remove());
+  keyList.appendChild(li);
+  document.getElementById('newKey').value = '';
+});
+
+// Test notif
+document.getElementById('btnTestNotif')?.addEventListener('click', ()=>{
+  const toast = new bootstrap.Toast(document.getElementById('toastSaved'), {delay:1500});
+  document.querySelector('#toastSaved .toast-body').innerHTML = '<i class="bi bi-bell"></i> Thông báo thử hiển thị';
+  toast.show();
+});
+document.getElementById('btnTestEmail')?.addEventListener('click', ()=>{
+  const toast = new bootstrap.Toast(document.getElementById('toastSaved'), {delay:1500});
+  document.querySelector('#toastSaved .toast-body').innerHTML = '<i class="bi bi-envelope-paper"></i> Đã gửi thử email (mock)';
+  toast.show();
+});
+
+// Lưu vào localStorage
+const FORM_KEY = 'admin_settings';
+const form = document.getElementById('formSettings');
+
+function getFormData(){
+  const fd = new FormData(form);
+  const obj = {};
+  fd.forEach((v,k)=>{ 
+    if(obj[k] !== undefined){
+      if(!Array.isArray(obj[k])) obj[k] = [obj[k]];
+      obj[k].push(v);
+    } else obj[k] = v;
+  });
+  obj.notify_email = document.getElementById('swEmail').checked;
+  obj.notify_sms = document.getElementById('swSms').checked;
+  obj.notify_inapp = document.getElementById('swInapp').checked;
+  obj.mfa = document.getElementById('mfa').checked;
+  // API keys
+  obj.api_keys = [...keyList.querySelectorAll('li span')].map(s=>s.textContent);
+  return obj;
+}
+function setFormData(obj){
+  if(!obj) return;
+  form.app_name.value = obj.app_name || '';
+  form.app_domain.value = obj.app_domain || '';
+  form.app_desc.value = obj.app_desc || '';
+  form.locale.value = obj.locale || 'vi';
+  form.timezone.value = obj.timezone || 'Asia/Bangkok';
+  form.brand_color.value = obj.brand_color || '#0d6efd';
+  form.font.value = obj.font || 'system-ui';
+  const theme = obj.theme || 'light';
+  document.getElementById('themeLight').checked = theme==='light';
+  document.getElementById('themeDark').checked  = theme==='dark';
+  document.getElementById('themeAuto').checked  = theme==='auto';
+  document.documentElement.setAttribute('data-bs-theme', theme==='auto' ? 'light' : theme);
+  form.favicon.value = obj.favicon || '';
+  document.getElementById('swEmail').checked = !!obj.notify_email;
+  document.getElementById('swSms').checked = !!obj.notify_sms;
+  document.getElementById('swInapp').checked = obj.notify_inapp !== false;
+  form.alert_email.value = obj.alert_email || '';
+  form.webhook.value = obj.webhook || '';
+  form.api_base.value = obj.api_base || '';
+  keyList.innerHTML = '';
+  (obj.api_keys||[]).forEach(k=>{
+    const li = document.createElement('li');
+    li.className = 'list-group-item d-flex justify-content-between align-items-center';
+    li.innerHTML = `<span class="text-truncate" style="max-width:70%">${k}</span>
+    <div class="btn-group btn-group-sm">
+      <button class="btn btn-outline-secondary" title="Copy"><i class="bi bi-clipboard"></i></button>
+      <button class="btn btn-outline-danger" title="Xóa"><i class="bi bi-trash"></i></button>
+    </div>`;
+    li.querySelector('.btn-outline-secondary').addEventListener('click', async ()=>{ await navigator.clipboard.writeText(k); });
+    li.querySelector('.btn-outline-danger').addEventListener('click', ()=> li.remove());
+    keyList.appendChild(li);
+  });
+  document.getElementById('mfa').checked = !!obj.mfa;
+}
+
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  // Validate mật khẩu mới
+  const n1 = form.pwd_new.value, n2 = form.pwd_confirm.value;
+  if(n1 || n2){
+    if(n1 !== n2) return alert('Mật khẩu mới không khớp');
+    if(n1.length < 8) return alert('Mật khẩu tối thiểu 8 ký tự');
+  }
+  const data = getFormData();
+  data.theme = document.querySelector('input[name="theme"]:checked')?.value || 'light';
+  localStorage.setItem(FORM_KEY, JSON.stringify(data));
+  const toast = new bootstrap.Toast(document.getElementById('toastSaved'), {delay:1500});
+  document.querySelector('#toastSaved .toast-body').innerHTML = '<i class="bi bi-check-circle text-success"></i> Đã lưu cài đặt';
+  toast.show();
+  form.pwd_current.value = '';
+  form.pwd_new.value = '';
+  form.pwd_confirm.value = '';
+});
+
+// Load
+setFormData(JSON.parse(localStorage.getItem(FORM_KEY) || '{}'));
+
+// Ctrl+S để lưu
+document.addEventListener('keydown', e=>{
+  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='s'){
+    e.preventDefault();
+    form.requestSubmit();
+  }
+});
+</script>
+</body>

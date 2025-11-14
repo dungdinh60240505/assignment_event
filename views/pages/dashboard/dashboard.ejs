@@ -1,0 +1,149 @@
+<head>
+  <link rel="stylesheet" type="text/css" href="/css/dashboard.css">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <!-- Thẻ welcome -->
+   <!--bên phải là danh sách nhân viên năng suất, danh sách phòng ban, trạng thái -->
+  <!-- Tổng quan công việc (số lượng events, %đang xử lí, %chưa xử lí, %hoàn thành) -->
+  <!-- bên trong danh sách events, mỗi event có %công việc hoàn thành, %đang làm, %chưa làm -->
+   <!-- khi bấm vào 1 ô event trong danh sách event, hiện ra các bộ phận tham gia -->
+  <!-- trong các bộ phận có danh sách công việc -->
+  <!-- mỗi công việc có tên cv, trạng thái, nhân viên phụ trách-->
+  <!-- khi bấm vào 1 công việc thì hiện thông tin cv, thông tin nvien, note của nvien -->
+
+  <div class="container-fluid p-4">
+
+    <div class="row mb-4">
+      <div class="col-lg-8">
+        <div class="card bg-primary text-white p-4">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h4>Welcome back, <%= username %> 👋</h4>
+              <p class="mb-0">You've completed 85% of your homework goal this month! Keep going to reach and improve even more.</p>
+            </div>
+            <img src="/image/default-avatar.jpg" width="100" alt="Illustration" class="avatar">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-4" id="in-progress-events-count">
+        <div class="card p-3">
+          <div class="d-flex align-items-center">
+            <div class="icon-box bg-primary me-3">
+              <i class="bi bi-calendar"></i>
+            </div>
+            <div>
+              <h5 class="mb-0">1/3</h5>
+              <small>In-progress Events Count</small>
+            </div>
+          </div>
+          <a class=" mt-3" style="width:150px;" id="view-in-progress-events" href="/events">View details →</a>
+          
+        </div>
+      </div>
+      <div class="col-md-4" id="near-deadline-assignments-count">
+        <div class="card p-3">
+          <div class="d-flex align-items-center">
+            <div class="icon-box bg-warning me-3">
+              <i class="bi bi-hourglass-split"></i>
+            </div>
+            <div>
+              <h5 class="mb-0">9/20</h5>
+              <small>Near Deadline Assignments Count</small>
+            </div>
+          </div>
+          <a class=" mt-3" style="width:150px;" id="view-near-deadline-assignment" href="/assignment">View details →</a>
+        </div>
+      </div>
+
+      <div class="card col-md-4 p-4" id="top-10-productive-employee">
+        <h5 class="text-center mb-4">Top 10 Productive Employee</h5>
+        <div class="row">
+          <!-- Nhân viên 1 -->
+          <div class="col-12 mb-3">
+            <div class="d-flex align-items-center">
+              <div class="col-md-1 col-3 text-center">
+                <span class="fw-bold">1</span>
+              </div>
+              <div class="col-md-7 col-6">
+                <span class="fw-bold">Nguyễn Văn A</span>
+              </div>
+              <div class="col-md-4 col-3 text-center">
+                <img src="/image/default-avatar.jpg" alt="Avatar" class="img-fluid rounded-circle" width="50">
+              </div>
+            </div>
+          </div>
+
+          <!-- Nhân viên 2 -->
+          <div class="col-12 mb-3">
+            <div class="d-flex align-items-center">
+              <div class="col-md-1 col-3 text-center">
+                <span class="fw-bold">2</span>
+              </div>
+              <div class="col-md-7 col-6">
+                <span class="fw-bold">Trần Thị B</span>
+              </div>
+              <div class="col-md-4 col-3 text-center">
+                <img src="/image/default-avatar.jpg" alt="Avatar" class="img-fluid rounded-circle" width="50">
+              </div>
+            </div>
+          </div>
+          <div class="col-12 mb-3">
+            <div class="d-flex align-items-center">
+              <div class="col-md-1 col-3 text-center">
+                <span class="fw-bold">3</span>
+              </div>
+              <div class="col-md-7 col-6">
+                <span class="fw-bold">Doreamon</span>
+              </div>
+              <div class="col-md-4 col-3 text-center">
+                <img src="/image/default-avatar.jpg" alt="Avatar" class="img-fluid rounded-circle" width="50">
+              </div>
+            </div>
+          </div>
+          <div class="col-12 mb-3">
+            <div class="d-flex align-items-center">
+              <div class="col-md-1 col-3 text-center">
+                <span class="fw-bold">4</span>
+              </div>
+              <div class="col-md-7 col-6">
+                <span class="fw-bold">Eren eager</span>
+              </div>
+              <div class="col-md-4 col-3 text-center">
+                <img src="/image/default-avatar.jpg" alt="Avatar" class="img-fluid rounded-circle" width="50">
+              </div>
+            </div>
+          </div>
+          <div class="col-12 mb-3">
+            <div class="d-flex align-items-center">
+              <div class="col-md-1 col-3 text-center">
+                <span class="fw-bold">5</span>
+              </div>
+              <div class="col-md-7 col-6">
+                <span class="fw-bold">Uzumaki Naruto</span>
+              </div>
+              <div class="col-md-4 col-3 text-center">
+                <img src="/image/default-avatar.jpg" alt="Avatar" class="img-fluid rounded-circle" width="50">
+              </div>
+            </div>
+          </div>
+
+          <!-- Tiếp tục với nhân viên còn lại -->
+          <!-- Nhân viên 3 đến Nhân viên 10 (các div col-12 tiếp theo) -->
+          <!-- Bạn sẽ tạo các phần tử giống như vậy cho từng nhân viên -->
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+<script type="module" src="js/dashboard.js"></script>
+  

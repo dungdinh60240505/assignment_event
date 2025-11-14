@@ -1,0 +1,155 @@
+/* =========================
+   1. BIẾN TOÀN CỤC
+   ========================= */
+:root { 
+  --sidebar-w: 260px;
+  --navbar-height: 56px;
+}
+
+
+/* =========================
+   2. BASE STYLES
+   ========================= */
+
+/* Đẩy nội dung xuống dưới để không bị navbar che */
+body {
+  padding-top: var(--navbar-height);
+}
+
+/* Có thể thêm base khác như font, màu nền nếu cần */
+
+
+/* =========================
+   3. LAYOUT CHÍNH
+   ========================= */
+
+/* Sidebar cố định bên trái, hiệu ứng trượt */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;          /* top 0, left 0, full height */
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  transform: translateX(1); /* mặc định hiện với màn lớn */
+  transition: transform 0.3s ease;
+  /* thêm nền, viền nếu muốn */
+}
+
+/* Khi thêm class .collapsed thì thu sidebar ra ngoài trái */
+.sidebar.collapsed {
+  transform: translateX(-100%);
+}
+
+/* Khu vực nội dung chính */
+.content {
+  margin-left: var(--sidebar-w);      /* né sidebar trên màn lớn */
+  min-height: 100vh;
+  box-sizing: border-box;
+  transition: margin-left 0.3s ease;
+}
+
+/* Navbar dùng chung, thêm transition để mượt khi layout đổi */
+.navbar {
+  transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+
+/* =========================
+   4. COMPONENT STYLES
+   ========================= */
+
+.logo-container {
+  height: 50px;
+  font-size: 25px;
+}
+
+/* Tùy biến nút chung nếu muốn, cân nhắc cẩn thận vì ảnh hưởng toàn site */
+.btn:hover {
+  background-color: #5585ff;
+}
+
+.btn:active {
+  transform: scale(0.95);
+  background-color: #2b59d9 !important;
+}
+
+/* Nút icon tròn trên navbar */
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  outline: none;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: #0d6efd;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.08s ease,
+    color 0.2s ease;
+}
+
+.icon-btn:hover {
+  background-color: #eef5ff;
+  box-shadow: 0 2px 8px rgba(13,110,253,0.18);
+}
+
+.icon-btn:active {
+  transform: translateY(1px) scale(0.96);
+  background-color: #e3edff;
+}
+
+.icon-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(13,110,253,0.35);
+}
+
+.icon-btn i {
+  font-size: 1.2rem;
+}
+
+
+/* =========================
+   5. RESPONSIVE
+   ========================= */
+
+/* Màn nhỏ hơn 992px: ẩn sidebar cố định, nội dung full width */
+@media (max-width: 991.98px) {
+  .sidebar {
+    display: none;
+  }
+
+  .content {
+    margin-left: 0;
+  }
+
+  .navbar {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+/* Màn từ 992px trở lên: sidebar luôn có, navbar né sidebar.
+   Dùng class .full khi sidebar bị thu để kéo về full width */
+@media (min-width: 992px) {
+
+  /* Navbar né sidebar khi sidebar đang mở */
+  .navbar {
+    margin-left: var(--sidebar-w);
+    width: calc(100% - var(--sidebar-w));
+  }
+
+  /* Khi sidebar đóng (JS thêm .full) navbar kéo về full */
+  .navbar.full {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  /* Nội dung tương tự navbar */
+  .content.full {
+    margin-left: 0;
+  }
+}

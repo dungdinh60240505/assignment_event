@@ -1,0 +1,52 @@
+/* Add custom styling */
+    .user-card {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      background-color: #2d2d2d;
+      color: #fff;
+    }
+
+    .user-card .status-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 10px;
+    }
+
+    .user-card .approve-btn, .user-card .reject-btn {
+      margin-left: 10px;
+      font-size: 0.8rem;
+    }
+
+    .user-card .approve-btn {
+      background-color: #32CD32; /* Green */
+      border-color: #32CD32;
+    }
+
+    .user-card .reject-btn {
+      background-color: #DC143C; /* Red */
+      border-color: #DC143C;
+    }
+
+    .user-card .approve-btn:hover, .user-card .reject-btn:hover {
+      opacity: 0.8;
+    }
+
+    .user-card .user-info {
+      display: flex;
+      align-items: center;
+    }
+
+    .user-card .user-info img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 15px;
+    }
+
+    .user-card .user-info .user-name {
+      font-weight: bold;
+    }
